@@ -1,0 +1,80 @@
+.join { padding: 72px 0 40px; }
+.join__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.join__title { font-size: clamp(2rem, 4.5vw, 3.2rem); margin: 18px 0 16px; }
+.join__lead { color: var(--text-muted); font-size: 1.08rem; max-width: 460px; }
+
+.join__perks { display: grid; gap: 14px; margin-top: 28px; }
+.join__perks li {
+  position: relative;
+  padding-left: 34px;
+  color: var(--text-muted);
+}
+.join__perks li::before {
+  content: "✓";
+  position: absolute;
+  left: 0; top: 1px;
+  width: 22px; height: 22px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  color: #061018;
+  background: var(--gradient);
+}
+
+/* Form card */
+.join__formcard { padding: 34px; }
+.join__formcard h2 { font-size: 1.5rem; }
+.join__formlead { color: var(--text-muted); margin: 6px 0 24px; font-size: 0.95rem; }
+
+.join__form { display: grid; gap: 18px; }
+.join__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.join__field { display: grid; gap: 8px; }
+.join__field label {
+  font-family: var(--font-head);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.join__form input,
+.join__form select,
+.join__form textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  resize: vertical;
+}
+.join__form input::placeholder,
+.join__form textarea::placeholder { color: var(--text-dim); }
+.join__form input:focus,
+.join__form select:focus,
+.join__form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: rgba(34, 211, 238, 0.05);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+.join__form select option { background: var(--bg-2); color: var(--text); }
+
+.join__submit { width: 100%; margin-top: 6px; padding: 15px; }
+.join__submit:disabled { opacity: 0.7; cursor: progress; }
+
+@media (max-width: 880px) {
+  .join__grid { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 460px) {
+  .join__row { grid-template-columns: 1fr; }
+  .join__formcard { padding: 24px; }
+}

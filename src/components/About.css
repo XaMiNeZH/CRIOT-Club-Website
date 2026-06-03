@@ -1,0 +1,60 @@
+.about-hero { padding: 80px 0 20px; }
+.about-hero__title { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 20px 0 18px; max-width: 820px; }
+.about-hero__lead { color: var(--text-muted); font-size: 1.12rem; max-width: 720px; }
+.about-hero__lead strong { color: var(--text); }
+
+.about-mission { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.about-mission__card { padding: 32px; }
+.about-mission__card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+.about-mission__card p { color: var(--text-muted); }
+
+.about-values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.about-value { padding: 32px 26px; text-align: center; }
+.about-value__icon {
+  font-size: 2rem;
+  width: 70px; height: 70px;
+  margin: 0 auto 18px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--gradient-soft);
+  border: 1px solid var(--border);
+}
+.about-value h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.about-value p { color: var(--text-muted); }
+
+/* Timeline */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 6px; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+.timeline__item { position: relative; padding-top: 30px; }
+.timeline__dot {
+  position: absolute;
+  top: 0; left: 0;
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  background: var(--gradient);
+  box-shadow: 0 0 14px var(--glow);
+}
+.timeline__year { font-family: var(--font-head); font-weight: 700; font-size: 1.4rem; margin-bottom: 6px; }
+.timeline__item h3 { font-size: 1.1rem; margin-bottom: 8px; }
+.timeline__item p { color: var(--text-muted); font-size: 0.93rem; }
+
+@media (max-width: 860px) {
+  .about-mission { grid-template-columns: 1fr; }
+  .about-values { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: 1fr 1fr; }
+  .timeline::before { display: none; }
+}
+@media (max-width: 520px) {
+  .timeline { grid-template-columns: 1fr; }
+}

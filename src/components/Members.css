@@ -1,0 +1,91 @@
+.members-hero { padding: 80px 0 10px; text-align: center; }
+.members-hero__title { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 20px 0 16px; }
+.members-hero__lead { color: var(--text-muted); max-width: 600px; margin-inline: auto; font-size: 1.08rem; }
+
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 20px;
+}
+
+.member-card {
+  padding: 20px 18px 22px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: inherit;
+}
+.member-card__photo {
+  position: relative;
+  width: 120px; height: 120px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--gradient);
+}
+.member-card__photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: var(--bg-2);
+  border: 3px solid var(--bg);
+}
+.member-card__name { font-family: var(--font-head); font-weight: 600; font-size: 1.02rem; }
+.member-card__role { color: var(--accent); font-size: 0.85rem; margin-top: 4px; }
+
+/* Modal */
+.member-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 7, 14, 0.75);
+  backdrop-filter: blur(6px);
+  animation: fade 0.2s ease;
+}
+.member-modal__box {
+  position: relative;
+  width: min(420px, 100%);
+  text-align: center;
+  padding: 38px 30px 32px;
+  border-radius: 24px;
+  background: var(--bg-2);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+  animation: pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.member-modal__close {
+  position: absolute;
+  top: 14px; right: 16px;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+.member-modal__close:hover { border-color: var(--accent); color: #fff; }
+.member-modal__photo {
+  width: 130px; height: 130px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--gradient);
+}
+.member-modal__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid var(--bg-2); }
+.member-modal__box h2 { font-size: 1.4rem; }
+.member-modal__role {
+  display: inline-block;
+  margin: 8px 0 14px;
+  color: var(--accent);
+  font-family: var(--font-head);
+  font-size: 0.9rem;
+}
+.member-modal__box p { color: var(--text-muted); }
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.96); } to { opacity: 1; transform: none; } }
